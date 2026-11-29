@@ -36,7 +36,7 @@
                     <span class="badge bg-secondary">Не опубликован</span>
                 {% endif %}
             </td>
-            <td>
+                        <td>
                 {% if product.owner == user or perms.catalog.can_unpublish_product %}
                     <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-warning btn-sm">Редактировать</a>
                 {% endif %}
@@ -48,7 +48,13 @@
                         <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
                     </form>
                 {% endif %}
+
+                {% if product.category %}
+                    <a href="{% url 'catalog:products_by_category' product.category_id %}"
+                       class="btn btn-outline-secondary btn-sm">Все товары категории</a>
+                {% endif %}
             </td>
+
         </tr>
         {% empty %}
         <tr>
