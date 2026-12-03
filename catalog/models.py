@@ -3,9 +3,28 @@ from django.db import models
 
 User = get_user_model()
 
+class Category(models.Model):
+    """Категория товаров магазина."""
+    name = models.CharField(max_length=100, verbose_name='Название категории')
+
+    class Meta:
+        verbose_name = 'Категория'
+        verbose_name_plural = 'Категории'
+
+    def __str__(self):
+        return self.name
+
+
 
 class Product(models.Model):
     """Товар магазина: до одобрения модератором находится в статусе 'На модерации'."""
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='Категория',
+    )
 
     class Status(models.TextChoices):
         ACTIVE = 'active', 'Опубликован'
@@ -74,3 +93,4 @@ class Product(models.Model):
         """А присваивание product.is_published = False автоматически
         переводит товар в статус 'На модерации', True — в 'Опубликован'."""
         self.status = self.Status.ACTIVE if value else self.Status.MODERATION
+

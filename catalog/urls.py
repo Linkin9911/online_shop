@@ -20,4 +20,6 @@ urlpatterns = [
     path('moderation/', views.moderation_list, name='moderation_list'),
     path('products/<int:pk>/publish/', views.product_publish, name='product_publish'),
     path('products/<int:pk>/unpublish/', views.product_unpublish, name='product_unpublish'),
+    path('products/category/<int:pk>/', views.products_by_category, name='products_by_category'),
+
 ]
