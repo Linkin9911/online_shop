@@ -47,7 +47,7 @@ def products_by_category(request, pk):
     products = get_products_in_category(pk)
     return render(
         request,
-        'catalog/products_by_category.html',
+        'catalog/product_by_category.html',
         {'category': category, 'products': products},
     )
 
@@ -122,7 +122,7 @@ def moderation_list(request):
 @permission_required('catalog.can_unpublish_product', raise_exception=True)
 def product_unpublish(request, pk):
     product = get_object_or_404(Product, pk=pk)
-    product.is_published = False
+    product.status = Product.Status.MODERATION  # снимаем с публикации через статус
     product.save()
     invalidate_category_cache(product)
     messages.success(request, f'Продукт «{product.name}» снят с публикации.')
@@ -133,7 +133,7 @@ def product_unpublish(request, pk):
 @permission_required('catalog.can_unpublish_product', raise_exception=True)
 def product_publish(request, pk):
     product = get_object_or_404(Product, pk=pk)
-    product.is_published = True
+    product.status = Product.Status.ACTIVE  # публикуем через статус
     product.save()
     invalidate_category_cache(product)
     messages.success(request, f'Продукт «{product.name}» опубликован.')

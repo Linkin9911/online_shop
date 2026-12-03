@@ -16,7 +16,10 @@ def get_products_in_category(category_id):
 
     if products is None:
         products = list(
-            Product.objects.filter(category_id=category_id, is_published=True)
+            Product.objects.filter(
+                category_id=category_id,
+                status=Product.Status.ACTIVE,
+            )
         )
         cache.set(cache_key, products, timeout=CACHE_TTL)
 
